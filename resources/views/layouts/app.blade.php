@@ -3,47 +3,60 @@
 
 <head>
 
-    <meta charset="UTF-8">
+    <meta charset="utf-8">
+
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <title>@yield('title','SIMPANITIA')</title>
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+
+    <title>@yield('title', 'SIMPANITIA')</title>
 
     {{-- Bootstrap --}}
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
 
     {{-- Bootstrap Icons --}}
-    <link rel="stylesheet"
-          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
+    {{-- CSS Global --}}
     @include('layouts.styles')
+
+    @stack('styles')
 
 </head>
 
 <body>
 
-<div class="wrapper">
+    <div class="app-wrapper">
 
-    @include('layouts.sidebar')
+        {{-- Sidebar --}}
+        @include('layouts.sidebar')
 
-    <div class="main">
+        {{-- Main --}}
+        <div class="main-wrapper">
 
-        @include('layouts.navbar')
+            {{-- Navbar --}}
+            @include('layouts.navbar')
 
-        <main class="content">
+            {{-- Content --}}
+            <main class="content">
 
-            @yield('content')
+                @yield('content')
 
-        </main>
+            </main>
 
-        @include('layouts.footer')
+            {{-- Footer --}}
+            @include('layouts.footer')
+
+        </div>
 
     </div>
 
-</div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+    @include('layouts.scripts')
 
-@include('layouts.scripts')
+    @stack('scripts')
 
 </body>
+
 </html>

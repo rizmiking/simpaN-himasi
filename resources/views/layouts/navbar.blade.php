@@ -1,26 +1,61 @@
-<nav class="navbar navbar-expand bg-white shadow-sm">
+<nav class="navbar navbar-expand-lg bg-white shadow-sm px-4 py-3">
 
     <div class="container-fluid">
 
-        <h5 class="mb-0 fw-bold">
+        <h4 class="mb-0 fw-bold">
+
             @yield('title')
-        </h5>
 
-        <div class="ms-auto d-flex align-items-center gap-3">
+        </h4>
 
-            <button class="btn btn-light position-relative">
+        <div class="ms-auto d-flex align-items-center">
 
-                <i class="bi bi-bell"></i>
+            <div class="me-3">
 
-                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                <i class="bi bi-bell fs-5"></i>
 
-                    3
+            </div>
 
-                </span>
+            <div class="dropdown">
 
-            </button>
+                <a href="#" class="d-flex align-items-center text-decoration-none dropdown-toggle"
+                    data-bs-toggle="dropdown">
 
-            <img src="https://ui-avatars.com/api/?name=Admin" class="rounded-circle" width="40">
+                    <div class="avatar me-2">
+
+                        {{ strtoupper(substr(Auth::user()->name, 0, 1)) }}
+
+                    </div>
+
+                    <span class="fw-semibold">
+
+                        {{ Auth::user()->name }}
+
+                    </span>
+
+                </a>
+
+                <ul class="dropdown-menu dropdown-menu-end">
+
+                    <li>
+
+                        <form action="{{ route('logout') }}" method="POST">
+
+                            @csrf
+
+                            <button class="dropdown-item">
+
+                                Logout
+
+                            </button>
+
+                        </form>
+
+                    </li>
+
+                </ul>
+
+            </div>
 
         </div>
 

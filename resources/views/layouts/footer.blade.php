@@ -1,16 +1,18 @@
-<footer class="footer">
+<footer class="bg-white border-top py-3 px-4">
 
-    <div>
+    <div class="d-flex justify-content-between">
 
-        © {{ date('Y') }}
+        <span>
 
-        Sistem Manajemen Kepanitiaan
+            © {{ date('Y') }} SIMPANITIA
 
-    </div>
+        </span>
 
-    <div>
+        <span>
 
-        Made with ❤️ SIMPAN TEAM
+            Laravel {{ app()->version() }}
+
+        </span>
 
     </div>
 
