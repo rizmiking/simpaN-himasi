@@ -4,13 +4,13 @@
 
         <span>
 
-            © {{ date('Y') }} SIMPANITIA
+            © {{ date('Y') }} SIMPAN
 
         </span>
 
         <span>
 
-            Laravel {{ app()->version() }}
+            By Kelompok SIMPAN
 
         </span>
 

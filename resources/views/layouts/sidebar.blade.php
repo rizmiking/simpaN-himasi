@@ -7,7 +7,7 @@
 
             <i class="bi bi-kanban-fill"></i>
 
-            <span>SIMPANITIA</span>
+            <span>SIMPAN</span>
 
         </a>
 
